@@ -1,0 +1,21 @@
+.navbar {
+    background-color: #D7D7D7;
+    position: relative;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    //justify-content: space-evenly;
+    list-style: none;
+    padding: 10px 20px;
+    margin: 0;
+
+    img {
+        display: block;
+        height: 80px;
+    }
+
+    h1 {
+        justify-self: center;
+        color: #DE5B5B;
+    }
+}
