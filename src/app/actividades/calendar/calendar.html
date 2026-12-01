@@ -1,13 +1,15 @@
 <div class="calendar-container">
 
-  <mat-calendar [(selected)]="selectedDate"></mat-calendar>
+  <mat-card class="demo-inline-calendar-card">
+  <mat-calendar [(selected)]="selected"></mat-calendar> </mat-card>
+  <!-- <p>Selected date: {{selected()}}</p> -->
 
   <div class="calendar-actions">
-    <button class="cancel" (click)="cancelSelection()">
+    <button class="cancel" type="button">
       Cancel
     </button>
 
-    <button class="apply" (click)="applyDate()">
+    <button class="apply" type="button" (click)="applyDate()">
       Apply
     </button>
   </div>
