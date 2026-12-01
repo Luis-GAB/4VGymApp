@@ -1,7 +1,6 @@
 import { Component, EventEmitter, Output } from '@angular/core';
 import { MatCalendarBody } from '@angular/material/datepicker';
 
-
 @Component({
   imports: [MatCalendarBody],
   selector: 'app-calendar',

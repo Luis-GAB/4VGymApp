@@ -1,0 +1,15 @@
+<div class="calendar-container">
+
+  <mat-calendar [(selected)]="selectedDate"></mat-calendar>
+
+  <div class="calendar-actions">
+    <button class="cancel" (click)="cancelSelection()">
+      Cancel
+    </button>
+
+    <button class="apply" (click)="applyDate()">
+      Apply
+    </button>
+  </div>
+
+</div>
