@@ -9,10 +9,26 @@ import { Calendar } from './calendar/calendar';
 })
 export class Actividades {
 
-  activityText: string = 'Selecciona una fecha';
+  textoFecha: string = 'Selecciona una fecha';
+  fechaSeleccionada: Date | null = null;
 
   onDateApplied(date: Date): void {
-    this.activityText = date.toLocaleDateString('es-ES');
+    this.fechaSeleccionada = date;
+    this.textoFecha = date.toLocaleDateString('es-ES');
+  }
+
+  diaPasado(): void {
+    if (this.fechaSeleccionada) {
+      this.fechaSeleccionada.setDate(this.fechaSeleccionada.getDate() - 1);
+    }
+    this.textoFecha = this.fechaSeleccionada?.toLocaleDateString('es-ES') || 'Selecciona una fecha';
+  }
+
+  diaSiguiente(): void {
+    if (this.fechaSeleccionada) {
+      this.fechaSeleccionada.setDate(this.fechaSeleccionada.getDate() + 1);
+    }
+    this.textoFecha = this.fechaSeleccionada?.toLocaleDateString('es-ES') || 'Selecciona una fecha';
   }
 
 }

@@ -1,5 +1,13 @@
 <body>
-    <h1>{{ activityText }}</h1>
 
-    <app-calendar (dateApplied)="onDateApplied($event)"> </app-calendar>
+    <div class="calendar-container">
+        <app-calendar (dateApplied)="onDateApplied($event)"> </app-calendar>
+    </div>
+
+    <div class="activity-container">
+        <button class="line-button" (click)="diaPasado()">❮❮</button>
+        <h1> {{ textoFecha }}</h1>
+        <button class="line-button" (click)="diaSiguiente()">❯❯</button>
+    </div>
+    
 </body>
