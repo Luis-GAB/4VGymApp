@@ -1,0 +1,12 @@
+[
+  {
+    "id": 10,
+    "name": "BodyPump",
+    "number-monitors": 2
+  },
+    {
+    "id": 11,
+    "name": "Pesas",
+    "number-monitors": 3
+  }
+]

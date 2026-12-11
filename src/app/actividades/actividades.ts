@@ -1,9 +1,10 @@
 import { Component } from '@angular/core';
 import { Calendar } from './calendar/calendar';
 import { FormsModule } from '@angular/forms';
+import { Popup } from './popup/popup';
 
 @Component({
-  imports: [Calendar, FormsModule ],
+  imports: [Calendar, FormsModule, Popup ],
   selector: 'app-actividades',
   styleUrl: './actividades.scss',
   templateUrl: './actividades.html',

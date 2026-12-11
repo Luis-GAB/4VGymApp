@@ -1,0 +1,57 @@
+<div class="popup">
+
+  <h2>Crear nueva actividad</h2>
+  <p *ngIf="loading"> Cargando datos... </p>
+
+  <p *ngIf="errorMessage" class="error">
+    {{ errorMessage }}
+  </p>
+
+  <p *ngIf="successMessage" class="success">
+    {{ successMessage }}
+  </p>
+
+  <form *ngIf="!loading" [formGroup]="activityForm" (ngSubmit)="saveActivity()">
+
+    <!-- Select de tipo de actividad -->
+    <label>Tipo de actividad</label>
+
+    <select formControlName="activityTypeId">
+
+        <option [ngValue]="null"> Selecciona una actividad </option>
+
+        <option *ngFor="let activity of activityTypes" [ngValue]="activity.id">
+        {{ activity.name }}
+        </option>
+
+    </select>
+
+    <!-- SELECT DE MONITORES -->
+    <label>Monitores</label>
+
+    <select formControlName="monitorIds" multiple size="4">
+
+      <option *ngFor="let monitor of monitors" [ngValue]="monitor.id">
+        {{ monitor.name }}
+      </option>
+
+    </select>
+
+    <small> Puedes seleccionar varios monitores. </small>
+
+    <!-- FECHA DE INICIO -->
+    <label>Fecha de inicio</label>
+
+    <input type="datetime-local" formControlName="dateStart">
+
+    <!-- FECHA DE FINALIZACIÓN -->
+    <label>Fecha de finalización</label>
+
+    <input type="datetime-local" formControlName="dateEnd">
+
+    <!-- BOTÓN GUARDAR -->
+    <button type="submit" [disabled]="saving"> {{ saving ? 'Guardando...' : 'Guardar actividad' }} </button>
+
+  </form>
+
+</div>

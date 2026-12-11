@@ -1,0 +1,47 @@
+[
+  {
+    "id": 1,
+    "activity_type": {
+      "id": 1,
+      "name": "BodyPump",
+      "number-monitors": 2
+    },
+    "monitors": [
+      {
+        "id": 1,
+        "name": "Miguel Goyena",
+        "email": "miguel@gmail.com",
+        "phone": "654767676",
+        "photo": "http://foto.com/miguel"
+      },
+      {
+        "id": 2,
+        "name": "Ana García",
+        "email": "ana@gmail.com",
+        "phone": "600123456",
+        "photo": "http://foto.com/ana"
+      }
+    ],
+    "date_start": "2026-12-15T10:00:00.000Z",
+    "date_end": "2026-12-15T11:00:00.000Z"
+  },
+  {
+    "id": 2,
+    "activity_type": {
+      "id": 2,
+      "name": "Spinning",
+      "number-monitors": 1
+    },
+    "monitors": [
+      {
+        "id": 2,
+        "name": "Ana García",
+        "email": "ana@gmail.com",
+        "phone": "600123456",
+        "photo": "http://foto.com/ana"
+      }
+    ],
+    "date_start": "2026-12-15T12:00:00.000Z",
+    "date_end": "2026-12-15T13:00:00.000Z"
+  }
+]
