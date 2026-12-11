@@ -1,12 +1,12 @@
 [
   {
-    "id": 10,
+    "id": 1,
     "name": "BodyPump",
     "number-monitors": 2
   },
     {
-    "id": 11,
-    "name": "Pesas",
+    "id": 2,
+    "name": "Spinning",
     "number-monitors": 3
   }
 ]

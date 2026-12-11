@@ -1,38 +1,23 @@
 <body>
 
-    <div class="calendar-container">
-        <app-calendar (dateApplied)="onDateApplied($event)"> </app-calendar>
-    </div>
+  <div class="calendar-container">
+    <app-calendar (dateApplied)="onDateApplied($event)"> </app-calendar>
+  </div>
 
-    <div class="activity-container">
-        <button class="line-button" (click)="diaPasado()">❮❮</button>
-        <h1> {{ textoFecha }}</h1>
-        <button class="line-button" (click)="diaSiguiente()">❯❯</button>
-    </div>
+  <div class="activity-container">
+    <button class="line-button" (click)="diaPasado()">❮❮</button>
+    <h1> {{ textoFecha }}</h1>
+    <button class="line-button" (click)="diaSiguiente()">❯❯</button>
+  </div>
 
-<button (click)="openPopup()">Añadir actividad</button>
+  <button (click)="openPopup()"> Añadir actividad </button>
 
-@if (showPopup) {
+  @if (showPopup()) {
   <div class="popup-overlay" (click)="closePopup()">
     <div class="popup" (click)="$event.stopPropagation()">
-
-      <h2>Nueva actividad</h2>
-
-      <label>Tipo de actividad</label>
-      <select [(ngModel)]="tipoActividad">
-        <option value="">Selecciona una opción</option>
-        <option value="Deporte">Deporte</option>
-        <option value="Estudio">Estudio</option>
-        <option value="Trabajo">Trabajo</option>
-      </select>
-
-      <div class="popup-buttons">
-        <button (click)="closePopup()">Cancelar</button>
-        <button (click)="saveActivity()">Guardar</button>
-      </div>
-
+      <app-popup (close)="closePopup()"></app-popup>
     </div>
   </div>
-}
-    
+  }
+
 </body>

@@ -10,6 +10,7 @@ export interface Monitor {
   email: string;
   phone: string;
   photo: string;
+  activity_type_ids: number[];
 }
 
 export interface Activity {

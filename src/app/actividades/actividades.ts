@@ -1,10 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { Calendar } from './calendar/calendar';
 import { FormsModule } from '@angular/forms';
 import { Popup } from './popup/popup';
 
 @Component({
-  imports: [Calendar, FormsModule, Popup ],
+  imports: [Calendar, FormsModule, Popup],
   selector: 'app-actividades',
   styleUrl: './actividades.scss',
   templateUrl: './actividades.html',
@@ -13,21 +13,21 @@ export class Actividades {
 
   textoFecha: string = 'Selecciona una fecha';
   fechaSeleccionada: Date | null = null;
-  showPopup = false;
+  //showPopup = false;
   tipoActividad = '';
 
+  showPopup = signal(false);
+
   openPopup(): void {
-    this.showPopup = true;
+    this.showPopup.set(true);
   }
 
   closePopup(): void {
-    this.showPopup = false;
+    this.showPopup.set(false);
   }
 
-  saveActivity(): void {
-  //console.log('Tipo:', this.tipoActividad);
-  //console.log('Duración:', this.duracion);
 
+  saveActivity(): void {
     this.closePopup();
   }
 

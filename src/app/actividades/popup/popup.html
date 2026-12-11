@@ -1,56 +1,83 @@
-<div class="popup">
+<div class="popup-content">
 
-  <h2>Crear nueva actividad</h2>
-  <p *ngIf="loading"> Cargando datos... </p>
+  <h2>Nueva actividad</h2>
 
-  <p *ngIf="errorMessage" class="error">
-    {{ errorMessage }}
+  <p *ngIf="loading()">Cargando datos...</p>
+
+  <p *ngIf="errorMessage()" class="error">
+    {{ errorMessage() }}
   </p>
 
-  <p *ngIf="successMessage" class="success">
-    {{ successMessage }}
+  <p *ngIf="successMessage()" class="success">
+    {{ successMessage() }}
   </p>
 
-  <form *ngIf="!loading" [formGroup]="activityForm" (ngSubmit)="saveActivity()">
+  <form *ngIf="!loading()" [formGroup]="activityForm" (ngSubmit)="saveActivity()">
 
-    <!-- Select de tipo de actividad -->
     <label>Tipo de actividad</label>
 
-    <select formControlName="activityTypeId">
+    <select formControlName="activityTypeId" (change)="onActivityTypeChange()">
 
-        <option [ngValue]="null"> Selecciona una actividad </option>
+      <option [ngValue]="null"> Selecciona una actividad </option>
 
-        <option *ngFor="let activity of activityTypes" [ngValue]="activity.id">
+      <option *ngFor="let activity of activityTypes()" [ngValue]="activity.id">
         {{ activity.name }}
-        </option>
-
-    </select>
-
-    <!-- SELECT DE MONITORES -->
-    <label>Monitores</label>
-
-    <select formControlName="monitorIds" multiple size="4">
-
-      <option *ngFor="let monitor of monitors" [ngValue]="monitor.id">
-        {{ monitor.name }}
       </option>
 
     </select>
 
-    <small> Puedes seleccionar varios monitores. </small>
+    <!-- Monitor nº1 -->
+    <div *ngIf="availableMonitors().length > 0">
 
-    <!-- FECHA DE INICIO -->
+      <label>Monitor nº1</label>
+
+      <select (change)="onMonitor1Change($event)">
+
+        <option value="0">Selecciona un monitor</option>
+
+        <option *ngFor="let monitor of availableMonitors()" [value]="monitor.id">
+          {{ monitor.name }}
+        </option>
+
+      </select>
+
+    </div>
+
+    <!-- Monitor nº2 -->
+    <div *ngIf="monitorLimit() >= 2 && availableMonitors().length >= 2">
+
+      <label>Monitor nº2</label>
+
+      <select (change)="onMonitor2Change($event)">
+
+        <option value="0">Selecciona un monitor</option>
+
+        <option *ngFor="let monitor of availableMonitors()" [value]="monitor.id"
+          [disabled]="selectedMonitorIds().includes(monitor.id)">
+          {{ monitor.name }}
+        </option>
+
+      </select>
+
+    </div>
+
     <label>Fecha de inicio</label>
-
     <input type="datetime-local" formControlName="dateStart">
 
-    <!-- FECHA DE FINALIZACIÓN -->
     <label>Fecha de finalización</label>
-
     <input type="datetime-local" formControlName="dateEnd">
 
-    <!-- BOTÓN GUARDAR -->
-    <button type="submit" [disabled]="saving"> {{ saving ? 'Guardando...' : 'Guardar actividad' }} </button>
+    <div class="popup-buttons">
+
+      <button type="button" (click)="close.emit()">
+        Cancelar
+      </button>
+
+      <button type="submit" [disabled]="saving()">
+        {{ saving() ? 'Guardando...' : 'Guardar actividad' }}
+      </button>
+
+    </div>
 
   </form>
 
