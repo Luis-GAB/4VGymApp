@@ -12,18 +12,18 @@
       <button class="line-button" (click)="diaSiguiente()">❯❯</button>
     </div>
 
-  <div class="schedule">
+    <div class="schedule">
 
-  @for (horario of horariosDelDia(); track horario.inicio) {
+      @for (horario of horariosDelDia(); track horario.inicio) {
 
-    <div class="activity-row">
+      <div class="activity-row">
 
-      <div class="activity-hours">
-        <span>{{ horario.inicio }}</span>
-        <span>{{ horario.fin }}</span>
-      </div>
+        <div class="activity-hours">
+          <span>{{ horario.inicio }}</span>
+          <span>{{ horario.fin }}</span>
+        </div>
 
-      @if (horario.actividad) {
+        @if (horario.actividad) {
 
         <div class="activity-info">
 
@@ -32,16 +32,14 @@
           <div class="activity-monitors">
 
             @for (monitor of horario.actividad.monitors; track monitor.id) {
-              <span>{{ monitor.name }}</span>
+            <span>{{ monitor.name }}</span>
             }
 
           </div>
 
           <div class="activity-actions">
 
-            <button
-              type="button"
-              (click)="editActivity(horario.actividad, horario)">
+            <button type="button" (click)="editActivity(horario.actividad, horario)">
               ✎
             </button>
 
@@ -49,46 +47,42 @@
 
         </div>
 
-      } @else {
+        } @else {
 
         <div class="free-slot">
 
           <span>FREE</span>
 
-          <button
-            type="button"
-            [disabled]="!fechaSeleccionada()"
-            (click)="openPopup(horario)">
+          <button type="button" [disabled]="!fechaSeleccionada()" (click)="openPopup(horario)">
             +
           </button>
 
         </div>
 
+        }
+
+      </div>
+
       }
 
     </div>
 
-  }
-
-</div>
-
-</div>
+  </div>
 
 </div>
 
 @if (showPopup()) {
 
-  <div class="popup-overlay" (click)="closePopup()">
+<div class="popup-overlay" (click)="closePopup()">
 
-    <div class="popup" (click)="$event.stopPropagation()">
+  <div class="popup" (click)="$event.stopPropagation()">
 
-      <app-popup [fecha]="fechaSeleccionada()" 
-          [horaInicio]="horarioSeleccionado()?.inicio ?? null" [horaFin]="horarioSeleccionado()?.fin ?? null"
-          (close)="closePopup()">
-      </app-popup>
-
-    </div>
+    <app-popup [fecha]="fechaSeleccionada()" [horaInicio]="horarioSeleccionado()?.inicio ?? null"
+      [horaFin]="horarioSeleccionado()?.fin ?? null" (close)="closePopup()">
+    </app-popup>
 
   </div>
+
+</div>
 
 }

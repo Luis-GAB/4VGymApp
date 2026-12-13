@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
 import { forkJoin } from 'rxjs';
 import { GymApi } from '../../services/gym-api';
-import { ActivityType, Monitor, ActivityNew} from '../../models/gym-models';
+import { ActivityType, Monitor, ActivityNew } from '../../models/gym-models';
 
 @Component({
   standalone: true,
@@ -42,8 +42,8 @@ export class Popup implements OnInit {
 
   // Formulario
   activityForm = this.fb.group({
-    activityTypeId: this.fb.control<number | null>( null, Validators.required ),
-    monitorIds: this.fb.nonNullable.control<number[]>( [], Validators.required ),
+    activityTypeId: this.fb.control<number | null>(null, Validators.required),
+    monitorIds: this.fb.nonNullable.control<number[]>([], Validators.required),
     dateStart: ['', Validators.required],
     dateEnd: ['', Validators.required]
   });
@@ -51,7 +51,7 @@ export class Popup implements OnInit {
   // Número de monitores necesarios
   monitorLimit = computed(() => {
     const selectedId = this.selectedActivityTypeId();
-    const activity = this.activityTypes().find( activity => activity.id === selectedId );
+    const activity = this.activityTypes().find(activity => activity.id === selectedId);
     return activity?.['number-monitors'] ?? 0;
   });
 
@@ -111,15 +111,15 @@ export class Popup implements OnInit {
 
   // Actualiza la selección al cambiar el tipo de actividad
   onActivityTypeChange(): void {
-  const selectedId = this.activityForm.controls.activityTypeId.value;
+    const selectedId = this.activityForm.controls.activityTypeId.value;
 
-  this.selectedActivityTypeId.set(selectedId);
-  this.selectedMonitorIds.set([]);
+    this.selectedActivityTypeId.set(selectedId);
+    this.selectedMonitorIds.set([]);
 
-  this.activityForm.controls.monitorIds.setValue([]);
+    this.activityForm.controls.monitorIds.setValue([]);
 
-  this.errorMessage.set('');
-}
+    this.errorMessage.set('');
+  }
 
   // Selecciona o deselecciona un monitor
   onMonitorChange(monitorId: number, event: Event): void {
@@ -141,25 +141,25 @@ export class Popup implements OnInit {
 
   // Selecciona el primer monitor
   onMonitor1Change(event: Event): void {
-  const id = Number((event.target as HTMLSelectElement).value);
+    const id = Number((event.target as HTMLSelectElement).value);
 
-  const ids = id === 0 ? [] : [id];
+    const ids = id === 0 ? [] : [id];
 
-  this.selectedMonitorIds.set(ids);
-  this.activityForm.controls.monitorIds.setValue(ids);
-}
+    this.selectedMonitorIds.set(ids);
+    this.activityForm.controls.monitorIds.setValue(ids);
+  }
 
-onMonitor2Change(event: Event): void {
-  const id = Number((event.target as HTMLSelectElement).value);
-  const ids = this.selectedMonitorIds();
+  onMonitor2Change(event: Event): void {
+    const id = Number((event.target as HTMLSelectElement).value);
+    const ids = this.selectedMonitorIds();
 
-  const updatedIds = id === 0
-    ? ids.slice(0, 1)
-    : [...ids.slice(0, 1), id];
+    const updatedIds = id === 0
+      ? ids.slice(0, 1)
+      : [...ids.slice(0, 1), id];
 
-  this.selectedMonitorIds.set(updatedIds);
-  this.activityForm.controls.monitorIds.setValue(updatedIds);
-}
+    this.selectedMonitorIds.set(updatedIds);
+    this.activityForm.controls.monitorIds.setValue(updatedIds);
+  }
 
   // Guarda la actividad
   saveActivity(): void {
@@ -228,16 +228,16 @@ onMonitor2Change(event: Event): void {
         this.close.emit();
       },
       error: (error) => {
-  console.error('ERROR COMPLETO AL GUARDAR:', error);
-  console.error('RESPUESTA DEL SERVIDOR:', error.error);
-  console.error('ESTADO HTTP:', error.status);
+        console.error('ERROR COMPLETO AL GUARDAR:', error);
+        console.error('RESPUESTA DEL SERVIDOR:', error.error);
+        console.error('ESTADO HTTP:', error.status);
 
-  this.errorMessage.set(
-    `Error al guardar. Código: ${error.status}. ${error.error?.message ?? error.message}`
-  );
+        this.errorMessage.set(
+          `Error al guardar. Código: ${error.status}. ${error.error?.message ?? error.message}`
+        );
 
-  this.saving.set(false);
-}
+        this.saving.set(false);
+      }
     });
   }
 }
