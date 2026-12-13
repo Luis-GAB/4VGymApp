@@ -3,6 +3,9 @@
   <h2>Nueva actividad</h2>
 
   <p *ngIf="loading()">Cargando datos...</p>
+  <p>Tipos cargados: {{ activityTypes().length }}</p>
+<p>Monitores cargados: {{ monitors().length }}</p>
+<p>Monitores disponibles: {{ availableMonitors().length }}</p>
 
   <p *ngIf="errorMessage()" class="error">
     {{ errorMessage() }}
@@ -31,41 +34,31 @@
 
       <label>Monitor nº1</label>
 
-      <select (change)="onMonitor1Change($event)">
-
-        <option value="0">Selecciona un monitor</option>
-
-        <option *ngFor="let monitor of availableMonitors()" [value]="monitor.id">
-          {{ monitor.name }}
-        </option>
-
-      </select>
+      <select [value]="selectedMonitorIds()[0] ?? 0"
+        (change)="onMonitor1Change($event)">
+  <option value="0">Selecciona un monitor</option>
+  <option *ngFor="let monitor of availableMonitors()" [value]="monitor.id">
+    {{ monitor.name }}
+  </option>
+</select>
 
     </div>
 
     <!-- Monitor nº2 -->
     <div *ngIf="monitorLimit() >= 2 && availableMonitors().length >= 2">
+  <label>Monitor nº2</label>
 
-      <label>Monitor nº2</label>
+  <select [value]="selectedMonitorIds()[1] ?? 0"
+          (change)="onMonitor2Change($event)">
+    <option value="0">Selecciona un monitor</option>
 
-      <select (change)="onMonitor2Change($event)">
-
-        <option value="0">Selecciona un monitor</option>
-
-        <option *ngFor="let monitor of availableMonitors()" [value]="monitor.id"
-          [disabled]="selectedMonitorIds().includes(monitor.id)">
-          {{ monitor.name }}
-        </option>
-
-      </select>
-
-    </div>
-
-    <label>Fecha de inicio</label>
-    <input type="datetime-local" formControlName="dateStart">
-
-    <label>Fecha de finalización</label>
-    <input type="datetime-local" formControlName="dateEnd">
+    <option *ngFor="let monitor of availableMonitors()"
+            [value]="monitor.id"
+            [disabled]="selectedMonitorIds().includes(monitor.id)">
+      {{ monitor.name }}
+    </option>
+  </select>
+</div>
 
     <div class="popup-buttons">
 

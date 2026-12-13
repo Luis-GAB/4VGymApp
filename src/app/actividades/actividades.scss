@@ -1,38 +1,49 @@
 body {
   background-color: #f5f5f5;
   font-family: Arial, Helvetica, sans-serif;
-  display: flex;
-  align-items: flex-start;
   min-height: 100vh;
   width: 100%;
   padding: 30px;
-  //gap: 20px;
-  
-  .calendar-container {
-    width: 270px;
-    flex-shrink: 0;
-  }
+}
 
-  .activity-container {
-    //flex: 1;
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    padding-left: 230px;
-    padding-top: 20px;
-    text-align: center;
-  }
+.calendar-date-container {
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  gap: 30px;
+}
 
-  .line-button {
-    background: none;
-    border: none;
-    color: #d65b5b;
-    font-size: 55px;
-    font-weight: bold;
-    letter-spacing: -12px;
-    cursor: pointer;
-  }
+.calendar-container {
+  width: 270px;
+  flex-shrink: 0;
+}
 
+.right-container {
+  flex: 1;
+  min-width: 0;
+}
+
+.activity-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 25px;
+  transform: none;
+}
+
+.activity-container h1 {
+  margin: 0;
+  font-size: 25px;
+}
+
+.line-button {
+  border: none;
+  background: none;
+  color: #c85e65;
+  font-size: 25px;
+  cursor: pointer;
+}
 
   .popup-overlay {
     position: fixed;
@@ -69,4 +80,90 @@ body {
     gap: 10px;
     margin-top: 15px;
   }
+
+.schedule {
+  width: 60%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.activity-row {
+  display: flex;
+  gap: 10px;
+  min-height: 125px;
+}
+
+.activity-hours {
+  width: 80px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  font-size: 17px;
+}
+
+.activity-info {
+  flex: 1;
+  background-color: #dedede;
+  color: #c85e65;
+  padding: 15px;
+  position: relative;
+}
+
+.activity-info h3 {
+  font-size: 17px;
+  margin: 0 0 12px;
+}
+
+.activity-monitors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.activity-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.activity-actions button {
+  background: none;
+  border: none;
+  color: #c85e65;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.free-slot {
+  flex: 1;
+  background-color: #278044;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  font-size: 25px;
+  font-weight: bold;
+}
+
+.free-slot button {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: #c85e65;
+  font-size: 42px;
+  cursor: pointer;
+}
+
+.free-slot button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
 }

@@ -43,5 +43,23 @@
     ],
     "date_start": "2026-12-15T12:00:00.000Z",
     "date_end": "2026-12-15T13:00:00.000Z"
+  },
+  {
+    "id": 3,
+    "activity_type_id": 2,
+    "monitors_id": [
+      1
+    ],
+    "date_start": "2026-12-18T09:00:00.000Z",
+    "date_end": "2026-12-18T10:30:00.000Z"
+  },
+  {
+    "id": 4,
+    "activity_type_id": 2,
+    "monitors_id": [
+      4
+    ],
+    "date_start": "2026-12-18T09:00:00.000Z",
+    "date_end": "2026-12-18T10:30:00.000Z"
   }
 ]
