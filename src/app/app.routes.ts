@@ -1,9 +1,10 @@
 import { Routes } from '@angular/router';
-import { Navbar } from './navbar/navbar';
 import { Actividades } from './actividades/actividades';
+import { Monitores } from './monitores/monitores';
 
 export const routes: Routes = [
-    { path: '', redirectTo: 'navbar', pathMatch: 'full' },
-    { path: 'navbar', component: Navbar },
+    { path: '', redirectTo: 'actividades', pathMatch: 'full' },
     { path: 'actividades', component: Actividades },
+    { path: 'monitores', component: Monitores }
+    //{ path: 'navbar', component: Navbar },
 ];

@@ -1,0 +1,40 @@
+.barra-navegacion {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 65px;
+  display: flex;
+  background-color: white;
+  border-top: 1px solid #ddd;
+  z-index: 1000;
+}
+
+.barra-navegacion a {
+  position: relative;
+  width: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-decoration: none;
+  color: #777;
+  font-weight: bold;
+  font-size: 16px;
+  transition: color 0.2s;
+}
+
+// Opción seleccionada
+.barra-navegacion a.activo {
+  color: #DE5B5B;
+}
+
+// Línea roja superior
+.barra-navegacion a.activo::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background-color: #DE5B5B;
+}
