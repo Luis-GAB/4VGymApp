@@ -1,0 +1,100 @@
+.contenedor-monitores {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 100px 55px;
+  gap: 20px;
+}
+
+.buscador {
+  position: absolute;
+  top: 25px;
+  left: 23%;
+  width: 54%;
+  height: 35px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #ddd;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 0 10px;
+  box-shadow: 0 2px 4px #bbb;
+}
+
+.buscador input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+}
+
+.boton-anadir {
+  position: absolute;
+  top: 20px;
+  right: 7%;
+  border: none;
+  background: transparent;
+  color: #c94f55;
+  font-size: 65px;
+  cursor: pointer;
+}
+
+// Tarjetas
+.lista-monitores {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.tarjeta-monitor {
+  width: 150px;
+  min-height: 140px;
+  background: #ddd;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.icono-persona {
+  font-size: 38px;
+  margin-bottom: 5px;
+}
+
+.tarjeta-monitor h3 {
+  font-size: 12px;
+  font-weight: normal;
+  margin: 5px 0;
+}
+
+.tarjeta-monitor a {
+  font-size: 10px;
+  color: black;
+  overflow-wrap: anywhere;
+}
+
+.tarjeta-monitor p {
+  font-size: 11px;
+  margin-bottom: 0;
+}
+
+.flecha {
+  border: none;
+  background: transparent;
+  color: #c94f55;
+  font-size: 38px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.flecha:disabled {
+  opacity: 0.3;
+  cursor: default;
+}

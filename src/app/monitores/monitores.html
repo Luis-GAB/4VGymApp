@@ -1,1 +1,56 @@
-<p>monitores works!</p>
+<div class="contenedor-monitores">
+
+  <!-- Buscador -->
+  <div class="buscador">
+    <span>🔍</span>
+    <input
+      type="text"
+      placeholder="Buscar monitor..."
+      (input)="buscarMonitores($event)">
+  </div>
+
+  <!-- Botón añadir -->
+  <button class="boton-anadir" title="Añadir monitor">
+    +
+  </button>
+
+  <!-- Flecha anterior -->
+  <button
+    class="flecha izquierda"
+    (click)="paginaAnterior()"
+    [disabled]="paginaActual === 0">
+    «
+  </button>
+
+  <!-- Lista de monitores -->
+  <div class="lista-monitores">
+
+    <p *ngIf="monitoresFiltrados().length === 0">
+      No se encontraron monitores.
+    </p>
+
+    <div class="tarjeta-monitor" *ngFor="let monitor of monitoresPagina()">
+
+      <div class="icono-persona">👤</div>
+
+      <h3>{{ monitor.name }}</h3>
+ 
+      <a [href]="'mailto:' + monitor.email">
+        {{ monitor.email }}
+      </a>
+
+      <p>{{ monitor.phone }}</p>
+
+    </div>
+
+  </div>
+
+  <!-- Flecha siguiente -->
+  <button
+    class="flecha derecha"
+    (click)="paginaSiguiente()"
+    [disabled]="paginaActual >= totalPaginas - 1">
+    »
+  </button>
+
+</div>
